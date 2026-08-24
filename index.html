@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABRAVA Moto Peças</title>
+
+<style>
+/* ==========================================================
+   ABRAVA MOTO PEÇAS
+   INDEX ÚNICO: HTML + CSS + JAVASCRIPT
+   ========================================================== */
+
+:root{
+  --bg:#f4f6f8;--panel:#fff;--side:#1d2329;--side2:#29323a;
+  --text:#26313b;--muted:#7b8793;--border:#e2e7eb;
+  --blue:#2f6fa8;--orange:#ef6a2c;--green:#2d9d62;
+  --red:#d94a4a;--yellow:#d39a2a;--shadow:0 8px 24px rgba(20,30,40,.07)
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hide{display:none!important}
+
+/* ================= LOGIN ================= */
+#loginScreen{
+  min-height:100vh;display:grid;place-items:center;padding:20px;
+  background:
+  radial-gradient(circle at 18% 18%,rgba(47,111,168,.28),transparent 35%),
+  radial-gradient(circle at 82% 82%,rgba(239,106,44,.23),transparent 35%),
+  linear-gradient(135deg,#141a1f,#20282f 55%,#151a1f)
+}
+.login-card{
+  width:min(420px,100%);background:rgba(21,27,32,.94);
+  border:1px solid rgba(255,255,255,.08);border-radius:18px;
+  padding:28px;box-shadow:0 26px 80px rgba(0,0,0,.38)
+}
+.login-card img{width:205px;max-width:75%;display:block;margin:0 auto 18px;border-radius:10px}
+.login-card h1{color:#fff;text-align:center;margin:0 0 6px;font-size:23px}
+.login-card p{color:#9da8b1;text-align:center;margin:0 0 22px;font-size:13px}
+.login-card label{display:block;color:#d7dde2;font-size:11px;margin:11px 0 5px}
+.login-card input{width:100%;padding:13px;border:1px solid #39444d;background:#10161b;color:#fff;border-radius:9px;outline:none}
+.login-btn{width:100%;padding:13px;border:0;border-radius:9px;color:#fff;font-weight:800;background:linear-gradient(90deg,var(--orange),var(--blue));margin-top:14px}
+.login-error{min-height:18px;color:#ff9b9b;text-align:center;font-size:12px;margin-top:7px}
+.login-status{text-align:center;color:#8f9aa3;font-size:10px;margin-top:13px}
+
+/* ================= ESTRUTURA ================= */
+#app{display:flex;min-height:100vh}
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:235px;background:var(--side);
+  color:#dce2e7;display:flex;flex-direction:column;z-index:30
+}
+.brand{height:84px;display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid #2d353d}
+.brand img{width:66px;height:56px;object-fit:cover;border-radius:7px}
+.brand b{display:block;color:#fff}.brand small{color:#8e99a3}
+.nav{padding:12px 9px;overflow:auto;flex:1}
+.nav-title{font-size:9px;color:#6f7b85;text-transform:uppercase;letter-spacing:1px;padding:8px 10px}
+.nav button{
+  width:100%;border:0;background:transparent;color:#c8d0d6;
+  padding:10px;border-radius:8px;text-align:left;margin:2px 0;font-size:12px
+}
+.nav button:hover,.nav button.active{background:#2b343c;color:#fff}
+.nav button.active{box-shadow:inset 3px 0 var(--orange)}
+.sidebar footer{padding:10px;border-top:1px solid #2d353d}
+.sidebar footer button{width:100%;padding:10px;border:0;background:transparent;color:#c8d0d6;text-align:left}
+
+.main{margin-left:235px;width:calc(100% - 235px)}
+.topbar{
+  height:66px;background:#fff;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+  position:sticky;top:0;z-index:20
+}
+.topbar h2{margin:0;font-size:17px}.topbar small{color:var(--muted)}
+.top-user{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:9px;background:#eef2f5;display:grid;place-items:center}
+.content{padding:22px}.page{display:none}.page.active{display:block}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.page-head h1{margin:0;font-size:22px}.page-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ================= COMPONENTES ================= */
+.btn{border:0;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:700}
+.btn-blue{background:var(--blue);color:#fff}.btn-orange{background:var(--orange);color:#fff}
+.btn-green{background:var(--green);color:#fff}.btn-red{background:var(--red);color:#fff}
+.btn-light{background:#fff;border:1px solid var(--border);color:var(--text)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:13px}
+.card{background:#fff;border:1px solid var(--border);border-radius:11px;padding:15px;box-shadow:var(--shadow)}
+.stat span{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:20px;margin:2px 0}.stat small{font-size:9px;color:#96a1aa}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.panel-head h3{margin:0;font-size:14px}
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.search-wrap{position:relative;flex:1;min-width:230px}
+.search-wrap:before{content:"🔎";position:absolute;left:12px;top:9px;font-size:15px}
+.search{
+  width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);
+  border-radius:8px;background:#fff;outline:none
+}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,168,.08)}
+
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}
+th{font-size:9px;color:#87929b;text-align:left;text-transform:uppercase;letter-spacing:.4px;padding:8px;border-bottom:1px solid var(--border)}
+td{font-size:11px;padding:9px 8px;border-bottom:1px solid #edf0f2;white-space:nowrap}
+.mini{padding:5px 7px;border:1px solid var(--border);background:#fff;border-radius:6px;font-size:10px}
+.badge{display:inline-block;padding:4px 7px;border-radius:999px;font-size:9px;font-weight:700}
+.b-green{background:#e9f6ef;color:var(--green)}.b-orange{background:#fff0e7;color:var(--orange)}
+.b-blue{background:#eaf2f9;color:var(--blue)}.b-red{background:#fdeaea;color:var(--red)}
+.b-gray{background:#eef1f3;color:#65717b}
+
+.sum{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf0f2;font-size:12px}
+.sum.total{font-weight:800;font-size:15px;border-bottom:0}
+.empty{text-align:center;color:#8d98a2;padding:25px;font-size:12px}
+.notice{padding:10px 12px;border:1px solid #dce9f4;background:#f2f7fb;border-radius:8px;color:#426887;font-size:11px;margin-bottom:10px}
+.loading{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid #dce3e8;border-top-color:var(--blue);animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ================= FORM / MODAL ================= */
+.modal{position:fixed;inset:0;background:rgba(13,18,22,.64);display:grid;place-items:center;padding:16px;z-index:100}
+.modal-card{background:#fff;width:min(820px,100%);max-height:92vh;overflow:auto;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.modal-head,.modal-foot{padding:14px 17px;display:flex;align-items:center;justify-content:space-between}
+.modal-head{border-bottom:1px solid var(--border)}.modal-foot{border-top:1px solid var(--border);justify-content:flex-end;gap:8px}
+.modal-body{padding:17px}.modal-head h3{margin:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.full{grid-column:1/-1}
+.form-grid label{display:block;font-size:10px;color:#6f7b85;margin-bottom:4px}
+.form-grid input,.form-grid select,.form-grid textarea{
+  width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:#fff;outline:none
+}
+.form-grid textarea{min-height:76px;resize:vertical}
+
+/* ================= PDV RÁPIDO ================= */
+.quick-search{position:relative;margin-bottom:11px}
+.quick-search:before{content:"🔎";position:absolute;left:14px;top:13px;font-size:17px;z-index:2}
+.quick-search input{
+  width:100%;padding:14px 14px 14px 43px;border:2px solid var(--border);
+  border-radius:10px;font-size:14px;outline:none
+}
+.quick-search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,168,.08)}
+.quick-results{
+  position:absolute;left:0;right:0;top:53px;background:#fff;border:1px solid var(--border);
+  border-radius:9px;box-shadow:0 13px 32px rgba(20,30,40,.16);z-index:50;max-height:290px;overflow:auto
+}
+.quick-item{display:flex;justify-content:space-between;gap:12px;padding:11px 13px;border-bottom:1px solid #edf0f2;cursor:pointer}
+.quick-item:hover{background:#f4f8fb}.quick-item:last-child{border-bottom:0}
+.quick-item small{display:block;color:var(--muted);margin-top:3px}.quick-price{text-align:right;font-weight:700;white-space:nowrap}
+.quick-price small{font-weight:400}
+.pdv-small-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.payment-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.pay-btn{padding:16px 10px;border:1px solid var(--border);background:#fff;border-radius:10px;font-weight:800}
+.pay-btn:hover{border-color:var(--blue);background:#f5f9fc}
+.payment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.payment-grid label{display:block;font-size:10px;color:#6f7b85;margin-bottom:4px}
+.payment-grid input{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px}
+.pay-check{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:11px}
+.pay-ok{color:var(--green);font-weight:800}.pay-bad{color:var(--red);font-weight:800}
+
+/* ================= WIZARD OS ================= */
+.steps{display:flex;gap:6px;margin-bottom:16px;overflow:auto}
+.step{flex:1;min-width:110px;padding:9px;border-radius:8px;background:#f0f2f4;color:#7e8992;font-size:10px;font-weight:700;text-align:center}
+.step.active{background:#eaf2f9;color:var(--blue);box-shadow:inset 0 0 0 1px #cfe0ef}
+.step.done{background:#e9f6ef;color:var(--green)}
+.wizard-pane{display:none}.wizard-pane.active{display:block}
+.result-list{border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.result-row{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-bottom:1px solid #edf0f2;cursor:pointer}
+.result-row:hover{background:#f4f8fb}.result-row:last-child{border-bottom:0}
+.selected-box{padding:11px;border:1px solid #dce8f2;background:#f5f9fc;border-radius:9px;margin-bottom:11px}
+.os-item-search-results{max-height:260px;overflow:auto;border:1px solid var(--border);border-radius:8px;margin-top:7px}
+
+/* ================= PERFIL ================= */
+.admin-only.admin-hide{display:none!important}
+.hamb{display:none}
+
+@media(max-width:1000px){
+  .cards{grid-template-columns:repeat(2,1fr)}.grid2,.two{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}
+  .main{margin-left:0;width:100%}.hamb{display:inline-block}.content{padding:14px}
+  .cards{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}
+  .form-grid{grid-template-columns:1fr}.full{grid-column:auto}.payment-grid{grid-template-columns:1fr}
+  .top-user .user-meta{display:none}.steps{gap:4px}.step{min-width:95px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     LOGIN
+     ========================================================= -->
+<section id="loginScreen">
+  <div class="login-card">
+    <img id="logoLogin" alt="ABRAVA">
+    <h1>ABRAVA Moto Peças</h1>
+    <p>Sistema de gestão da oficina</p>
+
+    <form id="loginForm">
+      <label>Usuário</label>
+      <input id="loginUser" autocomplete="username" placeholder="Digite seu usuário">
+
+      <label>Senha</label>
+      <input id="loginPass" type="password" autocomplete="current-password" placeholder="Digite sua senha">
+
+      <div id="loginError" class="login-error"></div>
+      <button id="loginBtn" class="login-btn" type="submit">ENTRAR</button>
+      <div id="apiStatus" class="login-status">Conectado ao Google Sheets</div>
+    </form>
+  </div>
+</section>
+
+<!-- =========================================================
+     SISTEMA
+     ========================================================= -->
+<div id="app" class="hide">
+
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <img id="logoSide" alt="ABRAVA">
+      <div><b>ABRAVA</b><small>MOTO PEÇAS</small></div>
+    </div>
+
+    <div class="nav">
+      <div class="nav-title">Principal</div>
+      <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+      <button class="nav-btn" data-page="vendas">🛒 PDV / Vendas</button>
+      <button class="nav-btn" data-page="os">🔧 Ordens de Serviço</button>
+      <button class="nav-btn" data-page="clientes">👥 Clientes</button>
+      <button class="nav-btn" data-page="motos">🏍 Motos</button>
+      <button class="nav-btn" data-page="produtos">📦 Produtos / Estoque</button>
+      <button class="nav-btn" data-page="servicos">🛠 Serviços</button>
+      <button class="nav-btn" data-page="caixa">💳 Caixa</button>
+
+      <div class="nav-title admin-only">Gestão</div>
+      <button class="nav-btn admin-only" data-page="relatorios">📊 Relatórios</button>
+      <button class="nav-btn admin-only" data-page="config">⚙ Configurações</button>
+    </div>
+
+    <footer><button id="logoutBtn">↪ Sair</button></footer>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <button id="hamb" class="btn btn-light hamb">☰</button>
+        <b id="topTitle">Dashboard</b><br>
+        <small id="topSubtitle">Visão geral da oficina</small>
+      </div>
+      <div class="top-user">
+        <div class="avatar">👤</div>
+        <div class="user-meta"><b id="userName">Usuário</b><br><small id="userRole"></small></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ================= DASHBOARD ================= -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-head">
+          <div><h1>Dashboard</h1><p>Visão rápida da ABRAVA.</p></div>
+          <div class="actions">
+            <button class="btn btn-light go" data-page="vendas">+ Nova Venda</button>
+            <button class="btn btn-orange" onclick="openOSWizard()">+ Nova OS</button>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card stat"><span>Vendas hoje</span><strong id="dashSales">R$ 0,00</strong><small id="dashSalesCount">0 vendas</small></div>
+          <div class="card stat"><span>OS abertas</span><strong id="dashOS">0</strong><small>em andamento</small></div>
+          <div class="card stat"><span>Em serviço</span><strong id="dashDoing">0</strong><small>motos na oficina</small></div>
+          <div class="card stat"><span>Estoque baixo</span><strong id="dashLow">0</strong><small>itens para conferir</small></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="panel-head"><h3>Ordens de Serviço Recentes</h3><button class="btn btn-light go" data-page="os">Ver todas</button></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>OS</th><th>Cliente</th><th>Moto</th><th>Status</th><th>Total</th></tr></thead><tbody id="dashOSTable"></tbody></table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="panel-head"><h3>Estoque baixo</h3></div>
+            <div id="dashLowList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CLIENTES ================= -->
+      <section class="page" id="page-clientes">
+        <div class="page-head">
+          <div><h1>Clientes</h1><p>Cadastro e consulta rápida.</p></div>
+          <button class="btn btn-blue" onclick="openClientModal()">+ Novo Cliente</button>
+        </div>
+        <div class="toolbar"><div class="search-wrap"><input class="search" id="clientSearch" placeholder="Buscar por nome, telefone ou CPF..." oninput="renderClients()"></div></div>
+        <div class="card table-wrap"><table><thead><tr><th>Nome</th><th>Telefone</th><th>CPF/CNPJ</th><th>Status</th><th>Ações</th></tr></thead><tbody id="clientTable"></tbody></table></div>
+      </section>
+
+      <!-- ================= MOTOS ================= -->
+      <section class="page" id="page-motos">
+        <div class="page-head">
+          <div><h1>Motos</h1><p>Motos vinculadas aos clientes.</p></div>
+          <button class="btn btn-blue" onclick="openBikeModal()">+ Nova Moto</button>
+        </div>
+        <div class="toolbar"><div class="search-wrap"><input class="search" id="bikeSearch" placeholder="Buscar por placa, modelo ou cliente..." oninput="renderBikes()"></div></div>
+        <div class="card table-wrap"><table><thead><tr><th>Placa</th><th>Cliente</th><th>Moto</th><th>Ano</th><th>KM</th><th>Ações</th></tr></thead><tbody id="bikeTable"></tbody></table></div>
+      </section>
+
+      <!-- ================= PRODUTOS ================= -->
+      <section class="page" id="page-produtos">
+        <div class="page-head">
+          <div><h1>Produtos / Estoque</h1><p>Peças, preços e quantidades.</p></div>
+          <button class="btn btn-blue admin-only" onclick="openProductModal()">+ Novo Produto</button>
+        </div>
+        <div class="toolbar"><div class="search-wrap"><input class="search" id="productSearch" placeholder="Buscar por nome, código ou aplicação..." oninput="renderProducts()"></div></div>
+        <div class="card table-wrap"><table><thead><tr><th>Código</th><th>Produto</th><th>Venda</th><th class="admin-only">Custo</th><th>Estoque</th><th>Ações</th></tr></thead><tbody id="productTable"></tbody></table></div>
+      </section>
+
+      <!-- ================= SERVIÇOS ================= -->
+      <section class="page" id="page-servicos">
+        <div class="page-head">
+          <div><h1>Serviços</h1><p>Mão de obra da oficina.</p></div>
+          <button class="btn btn-blue admin-only" onclick="openServiceModal()">+ Novo Serviço</button>
+        </div>
+        <div class="toolbar"><div class="search-wrap"><input class="search" id="serviceSearch" placeholder="Buscar serviço..." oninput="renderServices()"></div></div>
+        <div class="card table-wrap"><table><thead><tr><th>Código</th><th>Serviço</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="serviceTable"></tbody></table></div>
+      </section>
+
+      <!-- ================= ORDENS DE SERVIÇO ================= -->
+      <section class="page" id="page-os">
+        <div class="page-head">
+          <div><h1>Ordens de Serviço</h1><p>Orçamentos e andamento da oficina.</p></div>
+          <button class="btn btn-orange" onclick="openOSWizard()">+ Nova OS</button>
+        </div>
+        <div class="toolbar"><div class="search-wrap"><input class="search" id="osSearch" placeholder="Buscar OS, cliente, placa ou moto..." oninput="renderOS()"></div></div>
+        <div class="card table-wrap"><table><thead><tr><th>OS</th><th>Cliente</th><th>Moto</th><th>Status</th><th>Total</th><th>Pagamento</th><th>Ações</th></tr></thead><tbody id="osTable"></tbody></table></div>
+      </section>
+
+      <!-- ================= PDV ================= -->
+      <section class="page" id="page-vendas">
+        <div class="page-head"><div><h1>PDV / Vendas</h1><p>Venda rápida no balcão.</p></div></div>
+
+        <div class="two">
+          <div class="card">
+            <div class="quick-search">
+              <input id="saleSearch" autocomplete="off" placeholder="Buscar produto ou bipar código..." oninput="searchSaleProducts()" onkeydown="saleSearchKey(event)">
+              <div id="saleSearchResults" class="quick-results hide"></div>
+            </div>
+
+            <div class="pdv-small-actions">
+              <button class="btn btn-light" onclick="chooseSaleClient()">👤 Cliente</button>
+              <button class="btn btn-light" onclick="setSaleDiscount()">% Desconto</button>
+              <span id="saleClientLabel" style="font-size:11px;color:var(--muted);align-self:center">Consumidor</span>
+            </div>
+
+            <div class="table-wrap">
+              <table><thead><tr><th>Produto</th><th>Qtd</th><th>Unit.</th><th>Desc.</th><th>Total</th><th></th></tr></thead><tbody id="saleCartTable"></tbody></table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="sum"><span>Subtotal</span><b id="saleSubtotal">R$ 0,00</b></div>
+            <div class="sum"><span>Desconto</span><b id="saleDiscountView">R$ 0,00</b></div>
+            <div class="sum total"><span>Total</span><b id="saleTotal">R$ 0,00</b></div>
+            <button class="btn btn-green" style="width:100%;padding:14px;margin-top:10px" onclick="openSalePayment()">FINALIZAR VENDA</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="panel-head"><h3>Vendas recentes</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Nº</th><th>Data</th><th>Cliente</th><th>Pagamento</th><th>Total</th><th>Operador</th></tr></thead><tbody id="salesTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ================= CAIXA ================= -->
+      <section class="page" id="page-caixa">
+        <div class="page-head"><div><h1>Caixa</h1><p>Abertura e movimentações.</p></div></div>
+        <div class="toolbar">
+          <button class="btn btn-green" onclick="openCash()">Abrir Caixa</button>
+          <button class="btn btn-light" onclick="cashMovement('Entrada')">+ Entrada</button>
+          <button class="btn btn-light" onclick="cashMovement('Saída')">- Saída</button>
+          <button class="btn btn-light" onclick="cashMovement('Sangria')">Sangria</button>
+          <button class="btn btn-red" onclick="closeCash()">Fechar Caixa</button>
+        </div>
+
+        <div class="card" id="cashSummary"></div>
+        <div class="card table-wrap" style="margin-top:12px"><table><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Forma</th><th>Valor</th><th>Operador</th></tr></thead><tbody id="cashTable"></tbody></table></div>
+      </section>
+
+      <!-- ================= RELATÓRIOS ================= -->
+      <section class="page admin-only" id="page-relatorios">
+        <div class="page-head"><div><h1>Relatórios</h1><p>Resumo administrativo.</p></div></div>
+        <div class="cards">
+          <div class="card stat"><span>Faturamento vendas</span><strong id="repRevenue">R$ 0,00</strong></div>
+          <div class="card stat"><span>Vendas</span><strong id="repSales">0</strong></div>
+          <div class="card stat"><span>OS</span><strong id="repOS">0</strong></div>
+          <div class="card stat"><span>Estoque baixo</span><strong id="repLow">0</strong></div>
+        </div>
+        <div class="card"><h3>Produtos mais vendidos</h3><div id="topProducts"></div></div>
+      </section>
+
+      <!-- ================= CONFIG ================= -->
+      <section class="page admin-only" id="page-config">
+        <div class="page-head"><div><h1>Configurações</h1><p>Informações do backend.</p></div></div>
+        <div class="card">
+          <div class="notice">Este index já está conectado ao Apps Script informado. A URL da API está comentada no início do JavaScript.</div>
+          <div class="sum"><span>API</span><b style="font-size:10px;max-width:65%;word-break:break-all;text-align:right" id="apiLabel"></b></div>
+          <div class="sum"><span>Usuário</span><b id="configUser"></b></div>
+          <div class="sum"><span>Perfil</span><b id="configRole"></b></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- =========================================================
+     MODAL ÚNICO
+     ========================================================= -->
+<div id="modal" class="modal hide">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button class="mini" onclick="closeModal()">✕</button></div>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalFoot" class="modal-foot"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 1. CONFIGURAÇÃO DA API
+// ============================================================
+//
+// ESTA É A URL DO SEU APPS SCRIPT.
+// Se futuramente você fizer uma NOVA implantação, altere somente
+// esta linha com a nova URL terminada em /exec.
+//
+const API_URL = "https://script.google.com/macros/s/AKfycbzlsvMkq9gMgyHi3oCIAwAvG2Or6IXjGRtdHVNFsDVxnjWYkcP_gYKdMU3pqQhlVc41yw/exec";
+
+// Logo embutida para não depender da internet.
+const LOGO_DATA = "data:image/jpeg;base64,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";
+
+logoLogin.src = LOGO_DATA;
+logoSide.src = LOGO_DATA;
+apiLabel.textContent = API_URL;
+
+
+// ============================================================
+// 2. ESTADO LOCAL / CACHE EM MEMÓRIA
+// ============================================================
+//
+// O Google Sheets é o banco definitivo.
+// Depois do login, carregamos os dados uma vez e mantemos em
+// memória para a navegação ficar rápida.
+//
+let token = sessionStorage.getItem("abrava_token") || "";
+let currentUser = null;
+
+let db = {
+  clients: [],
+  bikes: [],
+  products: [],
+  services: [],
+  os: [],
+  sales: [],
+  cash: { open:false, summary:{}, movements:[] }
+};
+
+let saleCart = [];
+let saleClientId = "";
+let saleDiscount = 0;
+
+let osDraft = null;
+let osStep = 1;
+let osEditNumber = "";
+
+
+// ============================================================
+// 3. FUNÇÕES GERAIS
+// ============================================================
+
+const money = v => Number(v || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const numberBR = v => {
+  if(typeof v==="number") return Number.isFinite(v)?v:0;
+  let s=String(v??"").trim();
+  if(!s) return 0;
+  if(s.includes(",")&&s.includes(".")) s=s.replace(/\./g,"").replace(",",".");
+  else if(s.includes(",")) s=s.replace(",",".");
+  const n=Number(s); return Number.isFinite(n)?n:0;
+};
+const esc = s => String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const norm = s => String(s??"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const clientName = id => db.clients.find(x=>x.id===id)?.name || "—";
+const bikeName = id => {
+  const b=db.bikes.find(x=>x.id===id);
+  return b ? `${b.brand} ${b.model} • ${b.plate}` : "—";
+};
+const productById = id => db.products.find(x=>x.id===id);
+const serviceById = id => db.services.find(x=>x.id===id);
+
+function statusBadge(status){
+  const m={
+    "Orçamento":"b-gray","Aguardando aprovação":"b-orange","Em serviço":"b-blue",
+    "Aguardando peça":"b-orange","Pronta":"b-green","Entregue":"b-green","Cancelada":"b-red"
+  };
+  return `<span class="badge ${m[status]||"b-gray"}">${esc(status||"")}</span>`;
+}
+
+function showLoading(button, text="Salvando..."){
+  if(!button) return;
+  button.dataset.old=button.innerHTML;
+  button.disabled=true;
+  button.innerHTML=`<span class="loading"><span class="spinner"></span>${text}</span>`;
+}
+function stopLoading(button){
+  if(!button) return;
+  button.disabled=false;
+  if(button.dataset.old) button.innerHTML=button.dataset.old;
+}
+
+async function api(action, data={}){
+  const payload = {
+    acao: action,
+    dados: data,
+    token: token || ""
+  };
+
+  let response;
+  try{
+    response = await fetch(API_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
+  }catch(err){
+    console.error("Falha ao chamar Apps Script:", err);
+    throw new Error("Não foi possível conectar ao sistema.");
+  }
+
+  const text = await response.text();
+  let result;
+
+  try{
+    result = JSON.parse(text);
+  }catch(err){
+    console.error("Resposta não JSON:", text);
+    throw new Error("O servidor respondeu em formato inválido.");
+  }
+
+  // Compatível com as duas convenções usadas no projeto:
+  // {ok:true} e {status:"sucesso"}.
+  const sucesso = result && (result.ok === true || result.status === "sucesso");
+
+  if(!sucesso){
+    throw new Error(
+      (result && (result.erro || result.mensagem)) ||
+      "Erro ao processar a solicitação."
+    );
+  }
+
+  // Normaliza o resultado para o restante do index atual.
+  if(typeof result.ok === "undefined") result.ok = true;
+  return result;
+}
+
+function applyRole(){
+  const admin=norm(currentUser?.perfil)==="administrador";
+  document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("admin-hide",!admin));
+}
+
+function openPage(page){
+  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+  document.getElementById("page-"+page)?.classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+
+  const meta={
+    dashboard:["Dashboard","Visão geral da oficina"],
+    vendas:["PDV / Vendas","Venda rápida de peças"],
+    os:["Ordens de Serviço","Controle dos serviços"],
+    clientes:["Clientes","Cadastro e histórico"],
+    motos:["Motos","Motos dos clientes"],
+    produtos:["Produtos / Estoque","Peças e quantidades"],
+    servicos:["Serviços","Mão de obra"],
+    caixa:["Caixa","Movimentação do dia"],
+    relatorios:["Relatórios","Resumo administrativo"],
+    config:["Configurações","Backend do sistema"]
+  };
+  topTitle.textContent=meta[page]?.[0]||page;
+  topSubtitle.textContent=meta[page]?.[1]||"";
+  sidebar.classList.remove("open");
+
+  if(page==="vendas") focusSaleSearch();
+  renderAll();
+}
+
+function openModal(title, body, foot=""){
+  modalTitle.textContent=title;
+  modalBody.innerHTML=body;
+  modalFoot.innerHTML=foot;
+  modal.classList.remove("hide");
+  applyRole();
+}
+function closeModal(){ modal.classList.add("hide"); }
+
+document.querySelectorAll(".nav-btn,.go").forEach(btn=>btn.onclick=()=>openPage(btn.dataset.page));
+hamb.onclick=()=>sidebar.classList.toggle("open");
+
+
+// ============================================================
+// 4. LOGIN E CARREGAMENTO DO SHEETS
+// ============================================================
+
+loginForm.onsubmit=async e=>{
+  e.preventDefault();
+  loginError.textContent="";
+  showLoading(loginBtn,"Entrando...");
+
+  try{
+    const r=await api("login",{login:loginUser.value.trim(),senha:loginPass.value});
+    token=r.token;
+    currentUser=r.usuario;
+    sessionStorage.setItem("abrava_token",token);
+    await loadAll();
+
+    loginScreen.classList.add("hide");
+    app.classList.remove("hide");
+
+    userName.textContent=currentUser.nome;
+    userRole.textContent=currentUser.perfil;
+    configUser.textContent=currentUser.nome;
+    configRole.textContent=currentUser.perfil;
+
+    applyRole();
+    openPage("dashboard");
+  }catch(err){
+    token="";
+    sessionStorage.removeItem("abrava_token");
+    loginError.textContent=err.message;
+  }finally{
+    stopLoading(loginBtn);
+  }
+};
+
+logoutBtn.onclick=()=>{
+  token="";
+  currentUser=null;
+  sessionStorage.removeItem("abrava_token");
+  app.classList.add("hide");
+  loginScreen.classList.remove("hide");
+  loginPass.value="";
+};
+
+async function loadAll(){
+  const [initial, osRes, salesRes, cashRes] = await Promise.all([
+    api("carregarInicial"),
+    api("listarOS"),
+    api("listarVendas"),
+    api("resumoCaixa")
+  ]);
+
+  currentUser=initial.usuario;
+
+  db.clients=(initial.clientes||[]).map(x=>({
+    id:String(x["ID Cliente"]||""),
+    name:String(x["Nome Completo"]||""),
+    phone:String(x["Telefone / WhatsApp"]||""),
+    cpf:String(x["CPF / CNPJ"]||""),
+    address:String(x["Endereço"]||""),
+    note:String(x["Observações"]||""),
+    status:String(x["Status"]||"Ativo")
+  }));
+
+  db.bikes=(initial.motos||[]).map(x=>({
+    id:String(x["ID Moto"]||""),
+    clientId:String(x["ID Cliente"]||""),
+    plate:String(x["Placa"]||""),
+    brand:String(x["Marca"]||""),
+    model:String(x["Modelo"]||""),
+    year:String(x["Ano"]||""),
+    km:String(x["Quilometragem (KM)"]||""),
+    color:String(x["Cor"]||""),
+    note:String(x["Observações"]||"")
+  }));
+
+  db.products=(initial.produtos||[]).map(x=>({
+    id:String(x["ID Produto"]||""),
+    code:String(x["Código / Código de Barras"]||""),
+    name:String(x["Nome da Peça"]||""),
+    app:String(x["Aplicação"]||""),
+    cost:numberBR(x["Preço de Custo"]),
+    sale:numberBR(x["Preço de Venda"]),
+    stock:numberBR(x["Qtd. em Estoque"]),
+    min:numberBR(x["Estoque Mínimo"]),
+    status:String(x["Status"]||"Ativo")
+  }));
+
+  db.services=(initial.servicos||[]).map(x=>({
+    id:String(x["ID Serviço"]||""),
+    code:String(x["Código do Serviço"]||""),
+    name:String(x["Descrição do Serviço"]||""),
+    price:numberBR(x["Valor da Mão de Obra"]),
+    status:String(x["Status"]||"Ativo")
+  }));
+
+  db.os=(osRes.ordens||[]).map(x=>({
+    number:String(x["Nº da OS"]||""),
+    date:x["Data de Abertura"]||"",
+    clientId:String(x["ID Cliente"]||""),
+    bikeId:String(x["ID Moto"]||""),
+    problem:String(x["Defeito Relatado"]||""),
+    diagnosis:String(x["Diagnóstico"]||""),
+    status:String(x["Status"]||"Orçamento"),
+    partsSubtotal:numberBR(x["Subtotal Peças"]),
+    servicesSubtotal:numberBR(x["Subtotal Serviços"]),
+    discount:numberBR(x["Desconto"]),
+    total:numberBR(x["Valor Total"]),
+    payment:String(x["Forma de Pagamento"]||""),
+    paid:norm(x["Pago"])==="sim",
+    paymentDate:x["Data de Pagamento"]||"",
+    operator:String(x["Operador"]||""),
+    note:String(x["Observações"]||""),
+    items:(x.itens||[]).map(i=>({
+      itemId:String(i["ID Item"]||""),
+      type:String(i["Tipo"]||""),
+      code:String(i["Código do Item"]||""),
+      description:String(i["Descrição"]||""),
+      qty:numberBR(i["Quantidade"]),
+      price:numberBR(i["Valor Unitário"]),
+      discount:numberBR(i["Desconto"]),
+      total:numberBR(i["Valor Total"])
+    }))
+  }));
+
+  db.sales=(salesRes.vendas||[]).map(x=>({
+    id:String(x["ID Venda"]||""),
+    date:x["Data e Hora"]||"",
+    clientId:String(x["ID Cliente"]||""),
+    subtotal:numberBR(x["Subtotal"]),
+    discount:numberBR(x["Desconto"]),
+    total:numberBR(x["Valor Total"]),
+    payment:String(x["Forma de Pagamento"]||""),
+    operator:String(x["Operador"]||""),
+    status:String(x["Status"]||"")
+  }));
+
+  db.cash={
+    open:!!cashRes.aberto,
+    summary:cashRes.resumo||{},
+    movements:(cashRes.movimentos||[]).map(x=>({
+      date:x["Data e Hora"]||"",
+      description:String(x["Histórico / Descrição"]||""),
+      type:String(x["Tipo"]||""),
+      payment:String(x["Forma de Pagamento"]||""),
+      value:numberBR(x["Valor"]),
+      operator:String(x["Operador"]||""),
+      origin:String(x["ID Origem"]||"")
+    }))
+  };
+
+  renderAll();
+}
+
+
+// ============================================================
+// 5. CLIENTES
+// ============================================================
+
+function openClientModal(id=""){
+  const x=db.clients.find(v=>v.id===id)||{name:"",phone:"",cpf:"",address:"",note:"",status:"Ativo"};
+
+  openModal(id?"Editar Cliente":"Novo Cliente",`
+    <div class="form-grid">
+      <div><label>Nome</label><input id="cName" value="${esc(x.name)}"></div>
+      <div><label>Telefone / WhatsApp</label><input id="cPhone" value="${esc(x.phone)}"></div>
+      <div><label>CPF / CNPJ</label><input id="cCpf" value="${esc(x.cpf)}"></div>
+      <div><label>Status</label><select id="cStatus"><option ${x.status==="Ativo"?"selected":""}>Ativo</option><option ${x.status==="Inativo"?"selected":""}>Inativo</option></select></div>
+      <div class="full"><label>Endereço</label><input id="cAddress" value="${esc(x.address)}"></div>
+      <div class="full"><label>Observações</label><textarea id="cNote">${esc(x.note)}</textarea></div>
+    </div>`,
+    `<button class="btn btn-light" onclick="closeModal()">Cancelar</button><button id="saveClientBtn" class="btn btn-blue" onclick="saveClient('${id}')">Salvar</button>`
+  );
+}
+
+async function saveClient(id){
+  const btn=document.getElementById("saveClientBtn");
+  if(!cName.value.trim()) return alert("Informe o nome.");
+  showLoading(btn);
+
+  try{
+    const payload={
+      id,
+      nome:cName.value.trim(),
+      telefone:cPhone.value.trim(),
+      cpfCnpj:cCpf.value.trim(),
+      endereco:cAddress.value.trim(),
+      observacoes:cNote.value.trim(),
+      status:cStatus.value
+    };
+    const r=await api("salvarCliente",payload);
+
+    const item={id:r.id,name:payload.nome,phone:payload.telefone,cpf:payload.cpfCnpj,address:payload.endereco,note:payload.observacoes,status:payload.status};
+    const idx=db.clients.findIndex(x=>x.id===r.id);
+    if(idx>=0) db.clients[idx]=item; else db.clients.push(item);
+
+    closeModal();renderAll();
+  }catch(err){ alert(err.message); }
+  finally{ stopLoading(btn); }
+}
+
+async function deleteClient(id){
+  if(!confirm("Excluir este cliente?")) return;
+  try{
+    await api("excluirCliente",{id});
+    db.clients=db.clients.filter(x=>x.id!==id);
+    renderAll();
+  }catch(err){alert(err.message)}
+}
+
+
+// ============================================================
+// 6. MOTOS
+// ============================================================
+
+function openBikeModal(id="", fixedClientId=""){
+  const x=db.bikes.find(v=>v.id===id)||{clientId:fixedClientId,plate:"",brand:"",model:"",year:"",km:"",color:"",note:""};
+  const opts=db.clients.filter(c=>norm(c.status)!=="inativo").map(c=>`<option value="${c.id}" ${c.id===x.clientId?"selected":""}>${esc(c.name)}</option>`).join("");
+
+  openModal(id?"Editar Moto":"Nova Moto",`
+    <div class="form-grid">
+      <div class="full"><label>Cliente</label><select id="bClient"><option value="">Selecione</option>${opts}</select></div>
+      <div><label>Placa</label><input id="bPlate" value="${esc(x.plate)}"></div>
+      <div><label>Marca</label><input id="bBrand" value="${esc(x.brand)}"></div>
+      <div><label>Modelo</label><input id="bModel" value="${esc(x.model)}"></div>
+      <div><label>Ano</label><input id="bYear" value="${esc(x.year)}"></div>
+      <div><label>KM</label><input id="bKm" value="${esc(x.km)}"></div>
+      <div><label>Cor</label><input id="bColor" value="${esc(x.color)}"></div>
+      <div class="full"><label>Observações</label><textarea id="bNote">${esc(x.note)}</textarea></div>
+    </div>`,
+    `<button class="btn btn-light" onclick="closeModal()">Cancelar</button><button id="saveBikeBtn" class="btn btn-blue" onclick="saveBike('${id}')">Salvar</button>`
+  );
+}
+
+async function saveBike(id){
+  const btn=document.getElementById("saveBikeBtn");
+  if(!bClient.value||!bPlate.value.trim()||!bModel.value.trim()) return alert("Informe cliente, placa e modelo.");
+  showLoading(btn);
+  try{
+    const payload={id,idCliente:bClient.value,placa:bPlate.value.trim(),marca:bBrand.value.trim(),modelo:bModel.value.trim(),ano:bYear.value.trim(),km:bKm.value.trim(),cor:bColor.value.trim(),observacoes:bNote.value.trim()};
+    const r=await api("salvarMoto",payload);
+    const item={id:r.id,clientId:payload.idCliente,plate:payload.placa.toUpperCase(),brand:payload.marca,model:payload.modelo,year:payload.ano,km:payload.km,color:payload.cor,note:payload.observacoes};
+    const idx=db.bikes.findIndex(x=>x.id===r.id);
+    if(idx>=0) db.bikes[idx]=item; else db.bikes.push(item);
+    closeModal();renderAll();
+  }catch(err){alert(err.message)}
+  finally{stopLoading(btn)}
+}
+
+async function deleteBike(id){
+  if(!confirm("Excluir esta moto?")) return;
+  try{await api("excluirMoto",{id});db.bikes=db.bikes.filter(x=>x.id!==id);renderAll()}catch(err){alert(err.message)}
+}
+
+
+// ============================================================
+// 7. PRODUTOS
+// ============================================================
+
+function openProductModal(id=""){
+  const x=db.products.find(v=>v.id===id)||{code:"",name:"",app:"",cost:0,sale:0,stock:0,min:0,status:"Ativo"};
+  openModal(id?"Editar Produto":"Novo Produto",`
+    <div class="form-grid">
+      <div><label>Código / Código de Barras</label><input id="pCode" value="${esc(x.code)}"></div>
+      <div><label>Produto</label><input id="pName" value="${esc(x.name)}"></div>
+      <div class="full"><label>Aplicação</label><input id="pApp" value="${esc(x.app)}"></div>
+      <div><label>Custo</label><input id="pCost" type="number" step=".01" value="${x.cost}"></div>
+      <div><label>Preço de venda</label><input id="pSale" type="number" step=".01" value="${x.sale}"></div>
+      <div><label>Estoque</label><input id="pStock" type="number" step="1" value="${x.stock}"></div>
+      <div><label>Estoque mínimo</label><input id="pMin" type="number" step="1" value="${x.min}"></div>
+      <div><label>Status</label><select id="pStatus"><option ${x.status==="Ativo"?"selected":""}>Ativo</option><option ${x.status==="Inativo"?"selected":""}>Inativo</option></select></div>
+    </div>`,
+    `<button class="btn btn-light" onclick="closeModal()">Cancelar</button><button id="saveProductBtn" class="btn btn-blue" onclick="saveProduct('${id}')">Salvar</button>`
+  );
+}
+
+async function saveProduct(id){
+  const btn=document.getElementById("saveProductBtn");
+  if(!pName.value.trim()) return alert("Informe o produto.");
+  showLoading(btn);
+  try{
+    const payload={id,codigo:pCode.value.trim(),nome:pName.value.trim(),aplicacao:pApp.value.trim(),custo:numberBR(pCost.value),precoVenda:numberBR(pSale.value),estoque:numberBR(pStock.value),estoqueMinimo:numberBR(pMin.value),status:pStatus.value};
+    const r=await api("salvarProduto",payload);
+    const item={id:r.id,code:payload.codigo,name:payload.nome,app:payload.aplicacao,cost:payload.custo,sale:payload.precoVenda,stock:payload.estoque,min:payload.estoqueMinimo,status:payload.status};
+    const idx=db.products.findIndex(x=>x.id===r.id);
+    if(idx>=0) db.products[idx]=item; else db.products.push(item);
+    closeModal();renderAll();
+  }catch(err){alert(err.message)}
+  finally{stopLoading(btn)}
+}
+
+async function deleteProduct(id){
+  if(!confirm("Excluir este produto?")) return;
+  try{await api("excluirProduto",{id});db.products=db.products.filter(x=>x.id!==id);renderAll()}catch(err){alert(err.message)}
+}
+
+
+// ============================================================
+// 8. SERVIÇOS
+// ============================================================
+
+function openServiceModal(id=""){
+  const x=db.services.find(v=>v.id===id)||{code:"",name:"",price:0,status:"Ativo"};
+  openModal(id?"Editar Serviço":"Novo Serviço",`
+    <div class="form-grid">
+      <div><label>Código</label><input id="sCode" value="${esc(x.code)}"></div>
+      <div><label>Serviço</label><input id="sName" value="${esc(x.name)}"></div>
+      <div><label>Valor</label><input id="sPrice" type="number" step=".01" value="${x.price}"></div>
+      <div><label>Status</label><select id="sStatus"><option ${x.status==="Ativo"?"selected":""}>Ativo</option><option ${x.status==="Inativo"?"selected":""}>Inativo</option></select></div>
+    </div>`,
+    `<button class="btn btn-light" onclick="closeModal()">Cancelar</button><button id="saveServiceBtn" class="btn btn-blue" onclick="saveService('${id}')">Salvar</button>`
+  );
+}
+
+async function saveService(id){
+  const btn=document.getElementById("saveServiceBtn");
+  if(!sName.value.trim()) return alert("Informe o serviço.");
+  showLoading(btn);
+  try{
+    const payload={id,codigo:sCode.value.trim(),descricao:sName.value.trim(),valor:numberBR(sPrice.value),status:sStatus.value};
+    const r=await api("salvarServico",payload);
+    const item={id:r.id,code:payload.codigo,name:payload.descricao,price:payload.valor,status:payload.status};
+    const idx=db.services.findIndex(x=>x.id===r.id);
+    if(idx>=0) db.services[idx]=item; else db.services.push(item);
+    closeModal();renderAll();
+  }catch(err){alert(err.message)}
+  finally{stopLoading(btn)}
+}
+
+async function deleteService(id){
+  if(!confirm("Excluir este serviço?")) return;
+  try{await api("excluirServico",{id});db.services=db.services.filter(x=>x.id!==id);renderAll()}catch(err){alert(err.message)}
+}
+
+
+// ============================================================
+// 9. ORDEM DE SERVIÇO EM ETAPAS
+// Cliente -> Moto -> Problema -> Peças/Serviços -> Revisão
+// ============================================================
+
+function newOSDraft(existing=null){
+  return existing ? JSON.parse(JSON.stringify(existing)) : {
+    clientId:"",bikeId:"",problem:"",diagnosis:"",status:"Orçamento",
+    discount:0,items:[],note:""
+  };
+}
+
+function openOSWizard(number=""){
+  const existing=db.os.find(x=>x.number===number);
+  osDraft=newOSDraft(existing ? {
+    clientId:existing.clientId,bikeId:existing.bikeId,problem:existing.problem,
+    diagnosis:existing.diagnosis,status:existing.status,discount:existing.discount,
+    note:existing.note,
+    items:existing.items.map(i=>{
+      if(norm(i.type)==="peca"){
+        const p=db.products.find(p=>p.code===i.code || p.name===i.description);
+        return {type:"Peça",id:p?.id||"",description:i.description,qty:i.qty,price:i.price,discount:i.discount}
+      }else{
+        const s=db.services.find(s=>s.code===i.code || s.name===i.description);
+        return {type:"Serviço",id:s?.id||"",description:i.description,qty:i.qty,price:i.price,discount:i.discount}
+      }
+    })
+  } : null);
+  osEditNumber=number;
+  osStep=existing?3:1;
+  renderOSWizard();
+}
+
+function renderOSWizard(){
+  const titles=["Cliente","Moto","Problema","Peças / Serviços","Revisão"];
+  const stepHtml=titles.map((t,i)=>{
+    const n=i+1, cls=n<osStep?"done":n===osStep?"active":"";
+    return `<div class="step ${cls}">${n<osStep?"✓":n+". "} ${t}</div>`;
+  }).join("");
+
+  let pane="";
+  let foot="";
+
+  if(osStep===1){
+    pane=`
+      <div class="wizard-pane active">
+        <div class="quick-search"><input id="osClientSearch" autocomplete="off" placeholder="Buscar cliente por nome, telefone ou CPF..." oninput="renderOSClientResults()"></div>
+        <div id="osClientResults" class="result-list"></div>
+        <div style="margin-top:10px"><button class="btn btn-light" onclick="openClientModalFromOS()">+ Cadastrar novo cliente</button></div>
+      </div>`;
+    foot=`<button class="btn btn-light" onclick="closeModal()">Cancelar</button>`;
+  }
+
+  if(osStep===2){
+    const c=db.clients.find(x=>x.id===osDraft.clientId);
+    pane=`
+      <div class="selected-box"><b>Cliente:</b> ${esc(c?.name||"")}</div>
+      <div class="quick-search"><input id="osBikeSearch" autocomplete="off" placeholder="Buscar moto por placa ou modelo..." oninput="renderOSBikeResults()"></div>
+      <div id="osBikeResults" class="result-list"></div>
+      <div style="margin-top:10px"><button class="btn btn-light" onclick="openBikeModalFromOS()">+ Cadastrar nova moto</button></div>`;
+    foot=`<button class="btn btn-light" onclick="osPrev()">Voltar</button>`;
+  }
+
+  if(osStep===3){
+    pane=`
+      <div class="selected-box"><b>${esc(clientName(osDraft.clientId))}</b><br><small>${esc(bikeName(osDraft.bikeId))}</small></div>
+      <div class="form-grid">
+        <div class="full"><label>Problema relatado pelo cliente</label><textarea id="osProblem">${esc(osDraft.problem)}</textarea></div>
+        <div class="full"><label>Diagnóstico / observação técnica (opcional)</label><textarea id="osDiagnosis">${esc(osDraft.diagnosis)}</textarea></div>
+      </div>`;
+    foot=`<button class="btn btn-light" onclick="osPrev()">Voltar</button><button class="btn btn-blue" onclick="saveOSProblemNext()">Continuar</button>`;
+  }
+
+  if(osStep===4){
+    pane=`
+      <div class="selected-box"><b>${esc(clientName(osDraft.clientId))}</b> • ${esc(bikeName(osDraft.bikeId))}<br><small>${esc(osDraft.problem)}</small></div>
+      <div class="quick-search"><input id="osItemSearch" autocomplete="off" placeholder="🔎 Buscar peça ou serviço..." oninput="renderOSItemResults()"></div>
+      <div id="osItemResults" class="os-item-search-results hide"></div>
+      <div style="margin-top:12px" class="table-wrap">
+        <table><thead><tr><th>Tipo</th><th>Item</th><th>Qtd</th><th>Unit.</th><th>Total</th><th></th></tr></thead><tbody id="osDraftTable"></tbody></table>
+      </div>`;
+    foot=`<button class="btn btn-light" onclick="osPrev()">Voltar</button><button class="btn btn-blue" onclick="osNext()">Revisar</button>`;
+  }
+
+  if(osStep===5){
+    const parts=osDraft.items.filter(i=>norm(i.type)==="peca").reduce((a,i)=>a+i.qty*i.price-i.discount,0);
+    const serv=osDraft.items.filter(i=>norm(i.type)==="servico").reduce((a,i)=>a+i.qty*i.price-i.discount,0);
+    const total=Math.max(0,parts+serv-numberBR(osDraft.discount));
+    pane=`
+      <div class="selected-box"><b>${esc(clientName(osDraft.clientId))}</b><br>${esc(bikeName(osDraft.bikeId))}</div>
+      <div class="sum"><span>Peças</span><b>${money(parts)}</b></div>
+      <div class="sum"><span>Serviços</span><b>${money(serv)}</b></div>
+      <div class="form-grid" style="margin-top:10px">
+        <div><label>Desconto R$</label><input id="osDiscountFinal" type="number" min="0" step=".01" value="${osDraft.discount}" oninput="updateOSReviewTotal()"></div>
+        <div><label>Status</label><select id="osStatusFinal">${["Orçamento","Aguardando aprovação","Em serviço","Aguardando peça","Pronta","Entregue","Cancelada"].map(s=>`<option ${s===osDraft.status?"selected":""}>${s}</option>`).join("")}</select></div>
+        <div class="full"><label>Observações</label><textarea id="osNoteFinal">${esc(osDraft.note)}</textarea></div>
+      </div>
+      <div class="sum total"><span>Total</span><b id="osReviewTotal">${money(total)}</b></div>`;
+    foot=`<button class="btn btn-light" onclick="osPrev()">Voltar</button><button id="saveOSBtn" class="btn btn-orange" onclick="saveOS()">SALVAR OS</button>`;
+  }
+
+  openModal(osEditNumber?`Editar ${osEditNumber}`:"Nova Ordem de Serviço",`<div class="steps">${stepHtml}</div>${pane}`,foot);
+
+  if(osStep===1){renderOSClientResults();setTimeout(()=>osClientSearch.focus(),30)}
+  if(osStep===2){renderOSBikeResults();setTimeout(()=>osBikeSearch.focus(),30)}
+  if(osStep===4){renderOSDraftTable();setTimeout(()=>osItemSearch.focus(),30)}
+}
+
+function osNext(){ if(osStep<5){osStep++;renderOSWizard()} }
+function osPrev(){ if(osStep>1){osStep--;renderOSWizard()} }
+
+function renderOSClientResults(){
+  const q=norm(document.getElementById("osClientSearch")?.value||"");
+  const a=db.clients.filter(c=>norm(c.status)!=="inativo" && (!q || norm(c.name+" "+c.phone+" "+c.cpf).includes(q))).slice(0,12);
+  osClientResults.innerHTML=a.length?a.map(c=>`<div class="result-row" onclick="selectOSClient('${c.id}')"><div><b>${esc(c.name)}</b><br><small>${esc(c.phone||"Sem telefone")} ${c.cpf?"• "+esc(c.cpf):""}</small></div><b>Selecionar →</b></div>`).join(""):`<div class="empty">Cliente não encontrado</div>`;
+}
+
+function selectOSClient(id){osDraft.clientId=id;osDraft.bikeId="";osStep=2;renderOSWizard()}
+
+function renderOSBikeResults(){
+  const q=norm(document.getElementById("osBikeSearch")?.value||"");
+  const a=db.bikes.filter(b=>b.clientId===osDraft.clientId && (!q || norm(b.plate+" "+b.brand+" "+b.model).includes(q)));
+  osBikeResults.innerHTML=a.length?a.map(b=>`<div class="result-row" onclick="selectOSBike('${b.id}')"><div><b>${esc(b.brand+" "+b.model)}</b><br><small>${esc(b.plate)} ${b.year?"• "+esc(b.year):""}</small></div><b>Selecionar →</b></div>`).join(""):`<div class="empty">Nenhuma moto desse cliente</div>`;
+}
+
+function selectOSBike(id){osDraft.bikeId=id;osStep=3;renderOSWizard()}
+
+function saveOSProblemNext(){
+  osDraft.problem=osProblem.value.trim();
+  osDraft.diagnosis=osDiagnosis.value.trim();
+  if(!osDraft.problem) return alert("Informe o problema relatado.");
+  osStep=4;renderOSWizard();
+}
+
+function renderOSItemResults(){
+  const q=norm(osItemSearch.value||"");
+  if(!q){osItemResults.classList.add("hide");osItemResults.innerHTML="";return}
+
+  const prods=db.products.filter(p=>norm(p.status)!=="inativo" && p.stock>0 && norm(p.name+" "+p.code+" "+p.app).includes(q)).slice(0,6);
+  const servs=db.services.filter(s=>norm(s.status)!=="inativo" && norm(s.name+" "+s.code).includes(q)).slice(0,6);
+
+  const rows=[
+    ...prods.map(p=>`<div class="quick-item" onclick="addOSItem('Peça','${p.id}')"><div><b>📦 ${esc(p.name)}</b><small>${esc(p.code)} • Estoque ${p.stock}</small></div><div class="quick-price">${money(p.sale)}</div></div>`),
+    ...servs.map(s=>`<div class="quick-item" onclick="addOSItem('Serviço','${s.id}')"><div><b>🔧 ${esc(s.name)}</b><small>${esc(s.code)}</small></div><div class="quick-price">${money(s.price)}</div></div>`)
+  ];
+
+  osItemResults.innerHTML=rows.length?rows.join(""):`<div class="empty">Nenhuma peça ou serviço encontrado</div>`;
+  osItemResults.classList.remove("hide");
+}
+
+function addOSItem(type,id){
+  if(type==="Peça"){
+    const p=productById(id);if(!p)return;
+    const ex=osDraft.items.find(i=>i.type==="Peça"&&i.id===id);
+    if(ex){if(ex.qty+1>p.stock)return alert("Estoque insuficiente.");ex.qty++}
+    else osDraft.items.push({type:"Peça",id:p.id,description:p.name,qty:1,price:p.sale,discount:0});
+  }else{
+    const s=serviceById(id);if(!s)return;
+    const ex=osDraft.items.find(i=>i.type==="Serviço"&&i.id===id);
+    if(ex) ex.qty++; else osDraft.items.push({type:"Serviço",id:s.id,description:s.name,qty:1,price:s.price,discount:0});
+  }
+  osItemSearch.value="";osItemResults.classList.add("hide");renderOSDraftTable();osItemSearch.focus();
+}
+
+function renderOSDraftTable(){
+  if(!document.getElementById("osDraftTable"))return;
+  osDraftTable.innerHTML=osDraft.items.length?osDraft.items.map((i,n)=>`
+    <tr><td>${i.type}</td><td>${esc(i.description)}</td>
+    <td><button class="mini" onclick="changeOSQty(${n},-1)">−</button> ${i.qty} <button class="mini" onclick="changeOSQty(${n},1)">+</button></td>
+    <td>${money(i.price)}</td><td>${money(i.qty*i.price-i.discount)}</td>
+    <td><button class="mini" onclick="removeOSItem(${n})">✕</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">Nenhum item adicionado</td></tr>`;
+}
+
+function changeOSQty(index,delta){
+  const i=osDraft.items[index];if(!i)return;
+  if(i.type==="Peça"&&delta>0){const p=productById(i.id);if(p&&i.qty+1>p.stock)return alert("Estoque insuficiente.")}
+  i.qty=Math.max(1,i.qty+delta);renderOSDraftTable();
+}
+function removeOSItem(index){osDraft.items.splice(index,1);renderOSDraftTable()}
+
+function updateOSReviewTotal(){
+  osDraft.discount=numberBR(osDiscountFinal.value);
+  const sub=osDraft.items.reduce((a,i)=>a+i.qty*i.price-i.discount,0);
+  osReviewTotal.textContent=money(Math.max(0,sub-osDraft.discount));
+}
+
+async function saveOS(){
+  const btn=document.getElementById("saveOSBtn");
+  osDraft.discount=numberBR(osDiscountFinal.value);
+  osDraft.status=osStatusFinal.value;
+  osDraft.note=osNoteFinal.value.trim();
+  showLoading(btn);
+
+  try{
+    const payload={
+      numeroOS:osEditNumber,
+      idCliente:osDraft.clientId,
+      idMoto:osDraft.bikeId,
+      defeitoRelatado:osDraft.problem,
+      diagnostico:osDraft.diagnosis,
+      status:osDraft.status,
+      desconto:osDraft.discount,
+      observacoes:osDraft.note,
+      itens:osDraft.items.map(i=>({tipo:i.type,id:i.id,quantidade:i.qty,valorUnitario:i.price,desconto:i.discount}))
+    };
+    await api("salvarOS",payload);
+    closeModal();
+    await refreshOSAndProducts();
+    alert("OS salva com sucesso.");
+  }catch(err){alert(err.message)}
+  finally{stopLoading(btn)}
+}
+
+async function refreshOSAndProducts(){
+  const [initial,osRes]=await Promise.all([api("carregarInicial"),api("listarOS")]);
+
+  db.products=(initial.produtos||[]).map(x=>({
+    id:String(x["ID Produto"]||""),code:String(x["Código / Código de Barras"]||""),
+    name:String(x["Nome da Peça"]||""),app:String(x["Aplicação"]||""),
+    cost:numberBR(x["Preço de Custo"]),sale:numberBR(x["Preço de Venda"]),
+    stock:numberBR(x["Qtd. em Estoque"]),min:numberBR(x["Estoque Mínimo"]),status:String(x["Status"]||"Ativo")
+  }));
+
+  db.os=(osRes.ordens||[]).map(x=>({
+    number:String(x["Nº da OS"]||""),date:x["Data de Abertura"]||"",
+    clientId:String(x["ID Cliente"]||""),bikeId:String(x["ID Moto"]||""),
+    problem:String(x["Defeito Relatado"]||""),diagnosis:String(x["Diagnóstico"]||""),
+    status:String(x["Status"]||"Orçamento"),partsSubtotal:numberBR(x["Subtotal Peças"]),
+    servicesSubtotal:numberBR(x["Subtotal Serviços"]),discount:numberBR(x["Desconto"]),
+    total:numberBR(x["Valor Total"]),payment:String(x["Forma de Pagamento"]||""),
+    paid:norm(x["Pago"])==="sim",paymentDate:x["Data de Pagamento"]||"",
+    operator:String(x["Operador"]||""),note:String(x["Observações"]||""),
+    items:(x.itens||[]).map(i=>({itemId:String(i["ID Item"]||""),type:String(i["Tipo"]||""),code:String(i["Código do Item"]||""),description:String(i["Descrição"]||""),qty:numberBR(i["Quantidade"]),price:numberBR(i["Valor Unitário"]),discount:numberBR(i["Desconto"]),total:numberBR(i["Valor Total"])}))
+  }));
+  renderAll();
+}
+
+function openClientModalFromOS(){
+  const savedDraft=osDraft;
+  openClientModal();
+  const originalSave=window.saveClient;
+  window.saveClient=async function(id){
+    const btn=document.getElementById("saveClientBtn");
+    if(!cName.value.trim())return alert("Informe o nome.");
+    showLoading(btn);
+    try{
+      const payload={id,nome:cName.value.trim(),telefone:cPhone.value.trim(),cpfCnpj:cCpf.value.trim(),endereco:cAddress.value.trim(),observacoes:cNote.value.trim(),status:cStatus.value};
+      const r=await api("salvarCliente",payload);
+      db.clients.push({id:r.id,name:payload.nome,phone:payload.telefone,cpf:payload.cpfCnpj,address:payload.endereco,note:payload.observacoes,status:payload.status});
+      window.saveClient=originalSave;osDraft=savedDraft;osDraft.clientId=r.id;osStep=2;renderOSWizard();
+    }catch(err){alert(err.message)}finally{stopLoading(btn)}
+  };
+}
+
+function openBikeModalFromOS(){
+  const savedDraft=osDraft;
+  openBikeModal("",osDraft.clientId);
+  const original=window.saveBike;
+  window.saveBike=async function(id){
+    const btn=document.getElementById("saveBikeBtn");
+    if(!bClient.value||!bPlate.value.trim()||!bModel.value.trim())return alert("Informe cliente, placa e modelo.");
+    showLoading(btn);
+    try{
+      const payload={id,idCliente:bClient.value,placa:bPlate.value.trim(),marca:bBrand.value.trim(),modelo:bModel.value.trim(),ano:bYear.value.trim(),km:bKm.value.trim(),cor:bColor.value.trim(),observacoes:bNote.value.trim()};
+      const r=await api("salvarMoto",payload);
+      db.bikes.push({id:r.id,clientId:payload.idCliente,plate:payload.placa.toUpperCase(),brand:payload.marca,model:payload.modelo,year:payload.ano,km:payload.km,color:payload.cor,note:payload.observacoes});
+      window.saveBike=original;osDraft=savedDraft;osDraft.bikeId=r.id;osStep=3;renderOSWizard();
+    }catch(err){alert(err.message)}finally{stopLoading(btn)}
+  };
+}
+
+
+// ============================================================
+// 10. RECEBIMENTO / CANCELAMENTO DE OS
+// ============================================================
+
+function receiveOS(number){
+  const o=db.os.find(x=>x.number===number);
+  if(!o)return;
+  if(o.paid)return alert("Esta OS já está paga.");
+
+  openPaymentModal({
+    title:`Receber ${o.number}`,
+    total:o.total,
+    onConfirm:async payments=>{
+      await api("receberOS",{numeroOS:o.number,pagamentos:payments});
+      closeModal();
+      await Promise.all([refreshOSAndProducts(),refreshCash()]);
+      alert("OS recebida e marcada como Entregue.");
+    }
+  });
+}
+
+async function cancelOS(number){
+  const reason=prompt("Motivo do cancelamento:");
+  if(reason===null)return;
+  try{
+    await api("cancelarOS",{numeroOS:number,motivo:reason});
+    await refreshOSAndProducts();
+  }catch(err){alert(err.message)}
+}
+
+
+// ============================================================
+// 11. PDV / VENDA RÁPIDA
+// ============================================================
+
+function focusSaleSearch(){setTimeout(()=>saleSearch?.focus(),30)}
+
+function searchSaleProducts(){
+  const q=norm(saleSearch.value);
+  if(!q){saleSearchResults.classList.add("hide");saleSearchResults.innerHTML="";return}
+
+  const a=db.products.filter(p=>
+    norm(p.status)!=="inativo" && p.stock>0 &&
+    norm(p.name+" "+p.code+" "+p.app).includes(q)
+  ).slice(0,10);
+
+  saleSearchResults.innerHTML=a.length?a.map(p=>`
+    <div class="quick-item" onclick="addSaleItem('${p.id}')">
+      <div><b>${esc(p.name)}</b><small>${esc(p.code||"Sem código")} ${p.app?"• "+esc(p.app):""}</small></div>
+      <div class="quick-price">${money(p.sale)}<small>Estoque ${p.stock}</small></div>
+    </div>`).join(""):`<div class="empty">Produto não encontrado</div>`;
+  saleSearchResults.classList.remove("hide");
+}
+
+function saleSearchKey(e){
+  if(e.key!=="Enter")return;
+  e.preventDefault();
+  const q=norm(saleSearch.value);
+  if(!q)return;
+
+  const exact=db.products.find(p=>norm(p.status)!=="inativo"&&p.stock>0&&norm(p.code)===q);
+  const first=exact||db.products.find(p=>norm(p.status)!=="inativo"&&p.stock>0&&norm(p.name+" "+p.code+" "+p.app).includes(q));
+  if(first)addSaleItem(first.id); else alert("Produto não encontrado.");
+}
+
+function addSaleItem(id){
+  const p=productById(id);if(!p)return;
+  const existing=saleCart.find(x=>x.id===id);
+  const nextQty=(existing?.qty||0)+1;
+  if(nextQty>p.stock)return alert("Estoque insuficiente.");
+
+  if(existing)existing.qty++;
+  else saleCart.push({id:p.id,name:p.name,qty:1,price:p.sale,discount:0});
+
+  saleSearch.value="";saleSearchResults.classList.add("hide");
+  renderSaleCart();focusSaleSearch();
+}
+
+function changeSaleQty(index,delta){
+  const i=saleCart[index];if(!i)return;
+  const p=productById(i.id);
+  if(delta>0&&p&&i.qty+1>p.stock)return alert("Estoque insuficiente.");
+  i.qty=Math.max(1,i.qty+delta);renderSaleCart();
+}
+function removeSaleItem(index){saleCart.splice(index,1);renderSaleCart()}
+
+function saleSubtotalValue(){return saleCart.reduce((a,i)=>a+i.qty*i.price-i.discount,0)}
+function saleTotalValue(){return Math.max(0,saleSubtotalValue()-saleDiscount)}
+
+function renderSaleCart(){
+  saleCartTable.innerHTML=saleCart.length?saleCart.map((i,n)=>`
+    <tr><td>${esc(i.name)}</td>
+    <td><button class="mini" onclick="changeSaleQty(${n},-1)">−</button> ${i.qty} <button class="mini" onclick="changeSaleQty(${n},1)">+</button></td>
+    <td>${money(i.price)}</td><td>${money(i.discount)}</td><td>${money(i.qty*i.price-i.discount)}</td>
+    <td><button class="mini" onclick="removeSaleItem(${n})">✕</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">Carrinho vazio</td></tr>`;
+
+  saleSubtotal.textContent=money(saleSubtotalValue());
+  saleDiscountView.textContent=money(saleDiscount);
+  saleTotal.textContent=money(saleTotalValue());
+}
+
+function chooseSaleClient(){
+  const q=prompt("Digite parte do nome ou telefone do cliente. Deixe vazio para Consumidor:","");
+  if(q===null)return;
+  if(!q.trim()){saleClientId="";saleClientLabel.textContent="Consumidor";return}
+
+  const matches=db.clients.filter(c=>norm(c.name+" "+c.phone+" "+c.cpf).includes(norm(q))).slice(0,8);
+  if(!matches.length)return alert("Cliente não encontrado.");
+
+  if(matches.length===1){
+    saleClientId=matches[0].id;saleClientLabel.textContent=matches[0].name;return;
+  }
+
+  openModal("Selecionar Cliente",`<div class="result-list">${matches.map(c=>`<div class="result-row" onclick="selectSaleClient('${c.id}')"><div><b>${esc(c.name)}</b><br><small>${esc(c.phone)}</small></div><b>Selecionar</b></div>`).join("")}</div>`,`<button class="btn btn-light" onclick="closeModal()">Cancelar</button>`);
+}
+
+function selectSaleClient(id){
+  saleClientId=id;
+  saleClientLabel.textContent=clientName(id);
+  closeModal();focusSaleSearch();
+}
+
+function setSaleDiscount(){
+  const value=prompt("Desconto geral em R$:",String(saleDiscount||0));
+  if(value===null)return;
+  saleDiscount=Math.max(0,numberBR(value));
+  renderSaleCart();focusSaleSearch();
+}
+
+function openSalePayment(){
+  if(!saleCart.length)return alert("Carrinho vazio.");
+  const total=saleTotalValue();
+  openPaymentModal({
+    title:"Finalizar Venda",
+    total,
+    onConfirm:async payments=>{
+      const payload={
+        idCliente:saleClientId,
+        desconto:saleDiscount,
+        pagamentos:payments,
+        itens:saleCart.map(i=>({idProduto:i.id,quantidade:i.qty,desconto:i.discount}))
+      };
+
+      await api("registrarVenda",payload);
+
+      saleCart=[];saleClientId="";saleDiscount=0;saleClientLabel.textContent="Consumidor";
+      closeModal();
+
+      await Promise.all([refreshSalesAndProducts(),refreshCash()]);
+      renderSaleCart();focusSaleSearch();
+      alert("Venda concluída com sucesso.");
+    }
+  });
+}
+
+function openPaymentModal({title,total,onConfirm}){
+  window.paymentConfirmHandler=onConfirm;
+
+  openModal(title,`
+    <div class="sum total"><span>Total</span><b>${money(total)}</b></div>
+    <p style="font-size:11px;color:var(--muted)">Escolha a forma de pagamento:</p>
+
+    <div class="payment-buttons">
+      <button class="pay-btn" onclick="confirmSinglePayment('Dinheiro',${total})">💵 Dinheiro</button>
+      <button class="pay-btn" onclick="confirmSinglePayment('Pix',${total})">📱 Pix</button>
+      <button class="pay-btn" onclick="confirmSinglePayment('Débito',${total})">💳 Débito</button>
+      <button class="pay-btn" onclick="confirmSinglePayment('Crédito',${total})">💳 Crédito</button>
+    </div>
+
+    <div style="margin-top:11px">
+      <button class="btn btn-light" style="width:100%" onclick="showMixedPayment(${total})">Misto / Outras Formas</button>
+    </div>
+    <div id="mixedPaymentArea"></div>`,
+    `<button class="btn btn-light" onclick="closeModal()">Cancelar</button>`
+  );
+}
+
+async function confirmSinglePayment(method,total){
+  await executePayment([{forma:method,valor:total}]);
+}
+
+function showMixedPayment(total){
+  mixedPaymentArea.innerHTML=`
+    <div class="payment-grid" style="margin-top:12px">
+      <div><label>Dinheiro</label><input id="mixCash" type="number" min="0" step=".01" value="0" oninput="updateMixed(${total})"></div>
+      <div><label>Pix</label><input id="mixPix" type="number" min="0" step=".01" value="0" oninput="updateMixed(${total})"></div>
+      <div><label>Débito</label><input id="mixDebit" type="number" min="0" step=".01" value="0" oninput="updateMixed(${total})"></div>
+      <div><label>Crédito</label><input id="mixCredit" type="number" min="0" step=".01" value="0" oninput="updateMixed(${total})"></div>
+    </div>
+    <div class="pay-check"><span>Informado: <b id="mixPaid">${money(0)}</b></span><span id="mixRemain" class="pay-bad">Falta ${money(total)}</span></div>
+    <button id="mixedConfirmBtn" class="btn btn-green" style="width:100%;margin-top:10px" onclick="confirmMixedPayment(${total})">CONFIRMAR PAGAMENTO MISTO</button>`;
+}
+
+function getMixedPayments(){
+  return [
+    {forma:"Dinheiro",valor:numberBR(mixCash?.value)},
+    {forma:"Pix",valor:numberBR(mixPix?.value)},
+    {forma:"Débito",valor:numberBR(mixDebit?.value)},
+    {forma:"Crédito",valor:numberBR(mixCredit?.value)}
+  ].filter(x=>x.valor>0);
+}
+
+function updateMixed(total){
+  const paid=getMixedPayments().reduce((a,x)=>a+x.valor,0);
+  const diff=Math.round((total-paid)*100)/100;
+  mixPaid.textContent=money(paid);
+
+  if(Math.abs(diff)<.01){mixRemain.textContent="Pagamento completo";mixRemain.className="pay-ok"}
+  else if(diff>0){mixRemain.textContent="Falta "+money(diff);mixRemain.className="pay-bad"}
+  else{mixRemain.textContent="Excedeu "+money(Math.abs(diff));mixRemain.className="pay-bad"}
+}
+
+async function confirmMixedPayment(total){
+  const payments=getMixedPayments();
+  const paid=payments.reduce((a,x)=>a+x.valor,0);
+  if(payments.length<2)return alert("Use pelo menos duas formas de pagamento.");
+  if(Math.abs(paid-total)>.009)return alert("A soma precisa ser exatamente "+money(total)+".");
+  await executePayment(payments);
+}
+
+async function executePayment(payments){
+  const buttons=[...document.querySelectorAll(".pay-btn,#mixedConfirmBtn")];
+  buttons.forEach(b=>b.disabled=true);
+  try{
+    await window.paymentConfirmHandler(payments);
+  }catch(err){
+    alert(err.message);
+    buttons.forEach(b=>b.disabled=false);
+  }
+}
+
+async function refreshSalesAndProducts(){
+  const [initial,salesRes]=await Promise.all([api("carregarInicial"),api("listarVendas")]);
+
+  db.products=(initial.produtos||[]).map(x=>({
+    id:String(x["ID Produto"]||""),code:String(x["Código / Código de Barras"]||""),
+    name:String(x["Nome da Peça"]||""),app:String(x["Aplicação"]||""),
+    cost:numberBR(x["Preço de Custo"]),sale:numberBR(x["Preço de Venda"]),
+    stock:numberBR(x["Qtd. em Estoque"]),min:numberBR(x["Estoque Mínimo"]),status:String(x["Status"]||"Ativo")
+  }));
+
+  db.sales=(salesRes.vendas||[]).map(x=>({
+    id:String(x["ID Venda"]||""),date:x["Data e Hora"]||"",clientId:String(x["ID Cliente"]||""),
+    subtotal:numberBR(x["Subtotal"]),discount:numberBR(x["Desconto"]),total:numberBR(x["Valor Total"]),
+    payment:String(x["Forma de Pagamento"]||""),operator:String(x["Operador"]||""),status:String(x["Status"]||"")
+  }));
+  renderAll();
+}
+
+
+// ============================================================
+// 12. CAIXA
+// ============================================================
+
+async function refreshCash(){
+  const r=await api("resumoCaixa");
+  db.cash={
+    open:!!r.aberto,
+    summary:r.resumo||{},
+    movements:(r.movimentos||[]).map(x=>({
+      date:x["Data e Hora"]||"",description:String(x["Histórico / Descrição"]||""),
+      type:String(x["Tipo"]||""),payment:String(x["Forma de Pagamento"]||""),
+      value:numberBR(x["Valor"]),operator:String(x["Operador"]||""),origin:String(x["ID Origem"]||"")
+    }))
+  };
+  renderCash();
+}
+
+async function openCash(){
+  const value=prompt("Valor inicial do caixa:","0");
+  if(value===null)return;
+  try{await api("abrirCaixa",{valorInicial:numberBR(value)});await refreshCash()}catch(err){alert(err.message)}
+}
+
+async function cashMovement(type){
+  const description=prompt("Descrição:");
+  if(!description)return;
+  const value=prompt("Valor:","0");
+  if(value===null)return;
+
+  let forma="Dinheiro";
+  if(type==="Entrada"){
+    forma=prompt("Forma: Dinheiro, Pix, Débito ou Crédito","Dinheiro")||"Dinheiro";
+  }
+
+  try{
+    await api("movimentarCaixa",{tipo,descricao:description,valor:numberBR(value),formaPagamento:forma});
+    await refreshCash();
+  }catch(err){alert(err.message)}
+}
+
+async function closeCash(){
+  if(!confirm("Fechar o caixa agora?"))return;
+  try{
+    const r=await api("fecharCaixa",{});
+    await refreshCash();
+    alert("Caixa fechado. Saldo: "+money(r.resumo?.saldo||0));
+  }catch(err){alert(err.message)}
+}
+
+
+// ============================================================
+// 13. RENDERIZAÇÃO DAS TELAS
+// ============================================================
+
+function renderClients(){
+  const q=norm(clientSearch?.value||"");
+  const a=db.clients.filter(x=>norm(x.name+" "+x.phone+" "+x.cpf).includes(q));
+  clientTable.innerHTML=a.length?a.map(x=>`
+    <tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.cpf)}</td>
+    <td><span class="badge ${norm(x.status)==="ativo"?"b-green":"b-gray"}">${esc(x.status)}</span></td>
+    <td><button class="mini" onclick="openClientModal('${x.id}')">Editar</button> <button class="mini admin-only" onclick="deleteClient('${x.id}')">Excluir</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Nenhum cliente</td></tr>`;
+  applyRole();
+}
+
+function renderBikes(){
+  const q=norm(bikeSearch?.value||"");
+  const a=db.bikes.filter(x=>norm(x.plate+" "+x.brand+" "+x.model+" "+clientName(x.clientId)).includes(q));
+  bikeTable.innerHTML=a.length?a.map(x=>`
+    <tr><td>${esc(x.plate)}</td><td>${esc(clientName(x.clientId))}</td><td>${esc(x.brand+" "+x.model)}</td><td>${esc(x.year)}</td><td>${esc(x.km)}</td>
+    <td><button class="mini" onclick="openBikeModal('${x.id}')">Editar</button> <button class="mini admin-only" onclick="deleteBike('${x.id}')">Excluir</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">Nenhuma moto</td></tr>`;
+  applyRole();
+}
+
+function renderProducts(){
+  const q=norm(productSearch?.value||"");
+  const a=db.products.filter(x=>norm(x.code+" "+x.name+" "+x.app).includes(q));
+  productTable.innerHTML=a.length?a.map(x=>`
+    <tr><td>${esc(x.code)}</td><td>${esc(x.name)}<br><small>${esc(x.app)}</small></td><td>${money(x.sale)}</td>
+    <td class="admin-only">${money(x.cost)}</td>
+    <td>${x.stock} ${x.stock<=x.min?'<span class="badge b-red">Baixo</span>':""}</td>
+    <td>${norm(currentUser?.perfil)==="administrador"?`<button class="mini" onclick="openProductModal('${x.id}')">Editar</button> <button class="mini" onclick="deleteProduct('${x.id}')">Excluir</button>`:"Consultar"}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">Nenhum produto</td></tr>`;
+  applyRole();
+}
+
+function renderServices(){
+  const q=norm(serviceSearch?.value||"");
+  const a=db.services.filter(x=>norm(x.code+" "+x.name).includes(q));
+  serviceTable.innerHTML=a.length?a.map(x=>`
+    <tr><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${money(x.price)}</td><td>${esc(x.status)}</td>
+    <td>${norm(currentUser?.perfil)==="administrador"?`<button class="mini" onclick="openServiceModal('${x.id}')">Editar</button> <button class="mini" onclick="deleteService('${x.id}')">Excluir</button>`:"Consultar"}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">Nenhum serviço</td></tr>`;
+}
+
+function renderOS(){
+  const q=norm(osSearch?.value||"");
+  const a=db.os.filter(x=>norm(x.number+" "+clientName(x.clientId)+" "+bikeName(x.bikeId)+" "+x.status).includes(q));
+  osTable.innerHTML=a.length?a.map(x=>`
+    <tr><td>${esc(x.number)}</td><td>${esc(clientName(x.clientId))}</td><td>${esc(bikeName(x.bikeId))}</td>
+    <td>${statusBadge(x.status)}</td><td>${money(x.total)}</td>
+    <td>${x.paid?'<span class="badge b-green">Pago</span>':(x.payment?esc(x.payment):'<span class="badge b-orange">Pendente</span>')}</td>
+    <td><button class="mini" onclick="openOSWizard('${x.number}')">Abrir</button>
+    ${!x.paid&&norm(x.status)!=="cancelada"?`<button class="mini" onclick="receiveOS('${x.number}')">Receber</button>`:""}
+    ${norm(x.status)!=="cancelada"?`<button class="mini" onclick="cancelOS('${x.number}')">Cancelar</button>`:""}</td></tr>`).join(""):`<tr><td colspan="7" class="empty">Nenhuma OS</td></tr>`;
+}
+
+function renderSales(){
+  salesTable.innerHTML=db.sales.length?db.sales.slice(0,40).map(x=>`
+    <tr><td>${esc(x.id)}</td><td>${esc(formatDate(x.date))}</td><td>${esc(clientName(x.clientId))}</td>
+    <td>${esc(x.payment)}</td><td>${money(x.total)}</td><td>${esc(x.operator)}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">Nenhuma venda</td></tr>`;
+}
+
+function renderCash(){
+  const s=db.cash.summary||{}, pf=s.porForma||{};
+  cashSummary.innerHTML=`
+    <div class="sum"><span>Status</span><b>${db.cash.open?'<span class="badge b-green">ABERTO</span>':'<span class="badge b-gray">FECHADO</span>'}</b></div>
+    <div class="payment-grid">
+      <div class="sum"><span>Dinheiro</span><b>${money(pf.Dinheiro||0)}</b></div>
+      <div class="sum"><span>Pix</span><b>${money(pf.Pix||0)}</b></div>
+      <div class="sum"><span>Débito</span><b>${money(pf["Débito"]||0)}</b></div>
+      <div class="sum"><span>Crédito</span><b>${money(pf["Crédito"]||0)}</b></div>
+    </div>
+    <div class="sum total"><span>Saldo</span><b>${money(s.saldo||0)}</b></div>`;
+
+  cashTable.innerHTML=db.cash.movements.length?db.cash.movements.map(x=>`
+    <tr><td>${esc(formatDate(x.date))}</td><td>${esc(x.type)}</td><td>${esc(x.description)}</td><td>${esc(x.payment)}</td><td>${money(x.value)}</td><td>${esc(x.operator)}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">Sem movimentações</td></tr>`;
+}
+
+function renderDashboard(){
+  const today=new Date().toLocaleDateString("pt-BR");
+  const todaySales=db.sales.filter(x=>{
+    const d=new Date(x.date);return !isNaN(d)&&d.toLocaleDateString("pt-BR")===today;
+  });
+  const sum=todaySales.reduce((a,x)=>a+x.total,0);
+  const open=db.os.filter(x=>!["entregue","cancelada"].includes(norm(x.status)));
+  const doing=db.os.filter(x=>norm(x.status)==="em servico");
+  const low=db.products.filter(x=>norm(x.status)!=="inativo"&&x.stock<=x.min);
+
+  dashSales.textContent=money(sum);dashSalesCount.textContent=todaySales.length+" vendas";
+  dashOS.textContent=open.length;dashDoing.textContent=doing.length;dashLow.textContent=low.length;
+
+  dashOSTable.innerHTML=db.os.length?db.os.slice(0,7).map(x=>`
+    <tr><td>${esc(x.number)}</td><td>${esc(clientName(x.clientId))}</td><td>${esc(bikeName(x.bikeId))}</td><td>${statusBadge(x.status)}</td><td>${money(x.total)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">Nenhuma OS</td></tr>`;
+
+  dashLowList.innerHTML=low.length?low.slice(0,8).map(x=>`<div class="sum"><span>${esc(x.name)}</span><b style="color:var(--red)">${x.stock} un.</b></div>`).join(""):`<div class="empty">Nenhum alerta</div>`;
+}
+
+function renderReports(){
+  repRevenue.textContent=money(db.sales.reduce((a,x)=>a+x.total,0));
+  repSales.textContent=db.sales.length;
+  repOS.textContent=db.os.length;
+  repLow.textContent=db.products.filter(x=>norm(x.status)!=="inativo"&&x.stock<=x.min).length;
+
+  // O backend atual lista vendas sem os itens.
+  // Mostramos um resumo simples até adicionarmos uma rota específica de ranking.
+  topProducts.innerHTML=`<div class="notice">O total de vendas e estoque já vem do Sheets. Ranking detalhado de produtos pode ser adicionado depois pela aba Itens_Venda.</div>`;
+}
+
+function renderAll(){
+  renderClients();renderBikes();renderProducts();renderServices();renderOS();
+  renderSaleCart();renderSales();renderCash();renderDashboard();renderReports();applyRole();
+}
+
+function formatDate(value){
+  if(!value)return "";
+  const d=new Date(value);
+  return isNaN(d)?String(value):d.toLocaleString("pt-BR");
+}
+
+
+// ============================================================
+// 14. ATALHOS NO PC
+// ============================================================
+//
+// F2 = Venda rápida
+// F3 = Nova OS
+// ESC = fecha modal
+//
+document.addEventListener("keydown",e=>{
+  if(app.classList.contains("hide"))return;
+  if(e.key==="F2"){e.preventDefault();openPage("vendas");focusSaleSearch()}
+  if(e.key==="F3"){e.preventDefault();openPage("os");openOSWizard()}
+  if(e.key==="Escape"&&!modal.classList.contains("hide"))closeModal()
+});
+
+
+// ============================================================
+// 15. TESTE DE CONEXÃO E INICIALIZAÇÃO
+// ============================================================
+
+
+
+renderSaleCart();
+
+
+</script>
+</body>
+</html>
